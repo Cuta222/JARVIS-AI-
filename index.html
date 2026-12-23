@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>J.A.R.V.I.S.</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080d18;
+  color: #e6f4ff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 24px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #18304a;
+}
+
+.logo {
+  font-size: 22px;
+  letter-spacing: 4px;
+  color: #54caff;
+  font-weight: bold;
+}
+
+.status {
+  color: #43e6a0;
+  font-size: 12px;
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 30px;
+  letter-spacing: 5px;
+  margin-top: 25px;
+}
+
+.subtitle {
+  color: #7f9bb5;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.orb {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  margin: 45px auto 35px;
+  border: 2px solid #39baff;
+  box-shadow: 0 0 25px #087acb,
+              inset 0 0 30px #087acb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+  color: #69d7ff;
+}
+
+.message {
+  min-height: 70px;
+  padding: 20px;
+  background: #101c2c;
+  border: 1px solid #1d3c5b;
+  border-radius: 12px;
+  color: #a9c7df;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #235071;
+  background: #101c2c;
+  color: white;
+  outline: none;
+}
+
+button {
+  padding: 14px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #087fbe;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.voice {
+  background: #102c43;
+  border: 1px solid #35baff;
+  border-radius: 50%;
+  width: 65px;
+  height: 65px;
+  margin-top: 25px;
+  font-size: 25px;
+}
+
+footer {
+  margin-top: 45px;
+  color: #506b84;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">J.A.R.V.I.S.</div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+  <h1>GOOD DAY, SIR</h1>
+  <p class="subtitle">JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+
+  <div class="orb">J</div>
+
+  <div class="message" id="message">
+    Hello Sir. J.A.R.V.I.S. is ready.
+    How may I assist you today?
+  </div>
+
+  <div class="controls">
+    <input id="command" placeholder="Type your command...">
+    <button onclick="sendCommand()">SEND</button>
+  </div>
+
+  <button class="voice" onclick="speak()">🎙️</button>
+
+  <footer>
+    J.A.R.V.I.S. v1.0 · PERSONAL AI ASSISTANT
+  </footer>
+</main>
+
+<script>
+function sendCommand() {
+  const input = document.getElementById("command");
+  const message = document.getElementById("message");
+
+  if (!input.value.trim()) return;
+
+  const command = input.value.trim();
+
+  message.innerText = "You said: " + command;
+  input.value = "";
+
+  const reply = "Command received, Sir. My AI brain is being prepared.";
+  setTimeout(() => {
+    message.innerText = reply;
+    speakText(reply);
+  }, 700);
+}
+
+function speakText(text) {
+  if ("speechSynthesis" in window) {
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+    speechSynthesis.speak(speech);
+  }
+}
+
+function speak() {
+  const message = document.getElementById("message");
+  speakText(message.innerText);
+}
+</script>
+
+</body>
+</html>
