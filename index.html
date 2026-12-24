@@ -1,197 +1,238 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d18">
-<title>J.A.R.V.I.S.</title>
-
+<meta name="theme-color" content="#070d18">
+<title>J.A.R.V.I.S. — Personal AI</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --cyan: #65dcff;
+  --blue: #258dff;
+  --muted: #7894ad;
+  --panel: rgba(10, 25, 43, .72);
 }
-
+* { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  background: #080d18;
-  color: #e6f4ff;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
+  min-height: 100vh; overflow-x: hidden; color: #eaf8ff;
+  font-family: Inter, Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(0,130,220,.14), transparent 38%),
+    radial-gradient(ellipse at 50% 100%, rgba(0,75,150,.13), transparent 48%),
+    #070d18;
 }
-
+body::before {
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.22;
+  background-image: linear-gradient(rgba(80,170,220,.08) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(80,170,220,.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
 header {
-  padding: 24px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #18304a;
+  height:76px; padding:0 clamp(18px,5vw,58px); display:flex;
+  align-items:center; justify-content:space-between;
+  border-bottom:1px solid rgba(92,185,240,.15);
+  background:rgba(5,12,23,.58); backdrop-filter:blur(14px);
 }
-
-.logo {
-  font-size: 22px;
-  letter-spacing: 4px;
-  color: #54caff;
-  font-weight: bold;
+.logo { color:var(--cyan); font-weight:800; letter-spacing:4px; font-size:19px; text-shadow:0 0 18px #168dca; }
+.status { color:#67e8b0; font-size:11px; letter-spacing:2px; }
+.status::before { content:""; display:inline-block; width:7px; height:7px; margin-right:9px; border-radius:50%; background:#55efad; box-shadow:0 0 12px #55efad; }
+main { width:min(900px,100%); margin:auto; padding:38px 20px 28px; text-align:center; }
+.eyebrow { color:#6d9dbd; letter-spacing:4px; font-size:10px; }
+h1 { margin-top:13px; font-size:clamp(25px,5vw,38px); letter-spacing:5px; font-weight:600; }
+.subtitle { color:#7f9bb5; margin-top:11px; font-size:11px; letter-spacing:2px; }
+.core-stage {
+  height:340px; display:grid; place-items:center; perspective:900px;
+  margin:12px auto 5px; touch-action:pan-y; user-select:none;
 }
-
-.status {
-  color: #43e6a0;
-  font-size: 12px;
+.core {
+  width:250px; height:250px; position:relative; transform-style:preserve-3d;
+  transition:transform .16s ease-out; filter:drop-shadow(0 0 24px rgba(0,160,255,.24));
 }
-
-main {
-  max-width: 650px;
-  margin: auto;
-  padding: 35px 20px;
-  text-align: center;
+.halo {
+  position:absolute; inset:0; border:1px solid rgba(80,205,255,.42); border-radius:50%;
+  box-shadow:0 0 24px rgba(0,145,255,.22), inset 0 0 25px rgba(0,145,255,.13);
 }
-
-h1 {
-  font-size: 30px;
-  letter-spacing: 5px;
-  margin-top: 25px;
-}
-
-.subtitle {
-  color: #7f9bb5;
-  margin-top: 10px;
-  font-size: 14px;
-}
-
+.halo.one { transform:rotateX(72deg) rotateY(-18deg); animation:spin 12s linear infinite; }
+.halo.two { inset:17px; transform:rotateY(72deg) rotateX(22deg); border-color:rgba(67,145,255,.6); animation:spinBack 10s linear infinite; }
+.halo.three { inset:34px; transform:rotateX(78deg) rotateZ(35deg); border-style:dashed; animation:spin 18s linear infinite; }
+.halo.four { inset:48px; border-color:rgba(105,225,255,.25); box-shadow:inset 0 0 25px rgba(30,165,255,.2); }
 .orb {
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  margin: 45px auto 35px;
-  border: 2px solid #39baff;
-  box-shadow: 0 0 25px #087acb,
-              inset 0 0 30px #087acb;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 55px;
-  color: #69d7ff;
+  position:absolute; inset:67px; border-radius:50%; display:grid; place-items:center;
+  color:#d9f8ff; font-size:54px; font-weight:300; letter-spacing:2px;
+  background:radial-gradient(circle at 35% 28%, #baf6ff 0%, #43c9ff 9%, #087ac5 32%, #08294c 68%, #061426 100%);
+  box-shadow:0 0 22px #20aaff, 0 0 55px rgba(0,153,255,.55), inset 0 0 22px #a7f4ff;
+  animation:pulse 3s ease-in-out infinite;
 }
-
+.orb::after { content:""; position:absolute; inset:-10px; border:1px solid rgba(113,225,255,.55); border-radius:50%; }
+.arc {
+  position:absolute; width:100%; height:100%; border-radius:50%;
+  border:2px solid transparent; border-top-color:#6ceaff; border-left-color:rgba(67,167,255,.65);
+  animation:spin 5s linear infinite;
+}
+.arc.a2 { inset:-11px; width:calc(100% + 22px); height:calc(100% + 22px); border-top-color:transparent; border-right-color:#258dff; border-bottom-color:rgba(90,215,255,.6); animation:spinBack 7s linear infinite; }
+.core-label { position:absolute; bottom:-34px; width:100%; color:#69cfff; font-size:9px; letter-spacing:4px; }
+@keyframes spin { to { transform:rotate(360deg); } }
+@keyframes spinBack { to { transform:rotate(-360deg); } }
+@keyframes pulse { 0%,100% { transform:scale(.97); filter:brightness(.92); } 50% { transform:scale(1.04); filter:brightness(1.2); } }
+.hint { color:#56758f; font-size:10px; letter-spacing:1.5px; margin:0 0 22px; }
 .message {
-  min-height: 70px;
-  padding: 20px;
-  background: #101c2c;
-  border: 1px solid #1d3c5b;
-  border-radius: 12px;
-  color: #a9c7df;
-  margin-bottom: 25px;
-  line-height: 1.6;
+  min-height:76px; max-width:650px; margin:0 auto 18px; padding:18px 20px;
+  display:grid; place-items:center; line-height:1.6; color:#b7d5e9;
+  background:var(--panel); border:1px solid rgba(73,166,220,.25);
+  border-radius:14px; box-shadow:0 12px 35px rgba(0,0,0,.18);
 }
-
-.controls {
-  display: flex;
-  gap: 10px;
-}
-
+.controls { display:flex; gap:9px; max-width:650px; margin:auto; }
 input {
-  flex: 1;
-  min-width: 0;
-  padding: 15px;
-  border-radius: 10px;
-  border: 1px solid #235071;
-  background: #101c2c;
-  color: white;
-  outline: none;
+  min-width:0; flex:1; padding:15px 16px; border-radius:10px;
+  border:1px solid #244d6d; background:#0c1a2a; color:white; outline:none;
+  font-size:14px;
 }
-
+input:focus { border-color:#4fcaff; box-shadow:0 0 0 3px rgba(79,202,255,.1); }
 button {
-  padding: 14px 18px;
-  border: none;
-  border-radius: 10px;
-  background: #087fbe;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
+  border:1px solid rgba(96,207,255,.38); border-radius:10px; padding:0 20px;
+  background:linear-gradient(135deg,#087fbe,#07528e); color:white;
+  font-weight:700; letter-spacing:1px; cursor:pointer; transition:.2s;
 }
-
+button:active { transform:scale(.96); }
+button:hover { filter:brightness(1.2); }
 .voice {
-  background: #102c43;
-  border: 1px solid #35baff;
-  border-radius: 50%;
-  width: 65px;
-  height: 65px;
-  margin-top: 25px;
-  font-size: 25px;
+  width:62px; height:62px; margin-top:19px; padding:0; border-radius:50%;
+  font-size:23px; background:rgba(12,43,67,.85); border:1px solid #45caff;
+  box-shadow:0 0 22px rgba(36,171,255,.2);
 }
-
-footer {
-  margin-top: 45px;
-  color: #506b84;
-  font-size: 12px;
+.voice.listening { background:#7d2442; border-color:#ff7098; box-shadow:0 0 25px rgba(255,70,120,.4); animation:pulse 1s infinite; }
+footer { margin-top:26px; color:#49657e; font-size:10px; letter-spacing:2px; }
+@media(max-width:520px) {
+  header { height:64px; }
+  main { padding-top:32px; }
+  .core-stage { height:300px; }
+  .core { transform:scale(.88); }
+  .controls { gap:7px; }
+  input { padding:14px 11px; font-size:13px; }
+  button.send { padding:0 13px; font-size:11px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition:none !important; }
 }
 </style>
 </head>
-
 <body>
-
 <header>
   <div class="logo">J.A.R.V.I.S.</div>
-  <div class="status">● SYSTEM ONLINE</div>
+  <div class="status">SYSTEM ONLINE</div>
 </header>
 
 <main>
+  <div class="eyebrow">PERSONAL INTELLIGENCE SYSTEM</div>
   <h1>GOOD DAY, SIR</h1>
   <p class="subtitle">JUST A RATHER VERY INTELLIGENT SYSTEM</p>
 
-  <div class="orb">J</div>
+  <section class="core-stage" id="coreStage" aria-label="Interactive holographic core">
+    <div class="core" id="core">
+      <div class="halo one"></div>
+      <div class="halo two"></div>
+      <div class="halo three"></div>
+      <div class="halo four"></div>
+      <div class="orb">J</div>
+      <div class="arc"></div>
+      <div class="arc a2"></div>
+      <div class="core-label">J.A.R.V.I.S. CORE</div>
+    </div>
+  </section>
+  <p class="hint">MOVE YOUR FINGER OR MOUSE TO INTERACT WITH THE CORE</p>
 
-  <div class="message" id="message">
-    Hello Sir. J.A.R.V.I.S. is ready.
-    How may I assist you today?
+  <div class="message" id="message" role="status">
+    Hello Sir. J.A.R.V.I.S. is ready.<br>How may I assist you today?
   </div>
 
   <div class="controls">
-    <input id="command" placeholder="Type your command...">
-    <button onclick="sendCommand()">SEND</button>
+    <input id="command" type="text" placeholder="Type your command..." autocomplete="off">
+    <button class="send" onclick="sendCommand()">SEND</button>
   </div>
+  <button class="voice" id="voiceButton" onclick="startListening()" aria-label="Start voice input">🎙</button>
 
-  <button class="voice" onclick="speak()">🎙️</button>
-
-  <footer>
-    J.A.R.V.I.S. v1.0 · PERSONAL AI ASSISTANT
-  </footer>
+  <footer>J.A.R.V.I.S. v2.0 · HOLOGRAPHIC INTERFACE</footer>
 </main>
 
 <script>
-function sendCommand() {
-  const input = document.getElementById("command");
-  const message = document.getElementById("message");
-
-  if (!input.value.trim()) return;
-
-  const command = input.value.trim();
-
-  message.innerText = "You said: " + command;
-  input.value = "";
-
-  const reply = "Command received, Sir. My AI brain is being prepared.";
-  setTimeout(() => {
-    message.innerText = reply;
-    speakText(reply);
-  }, 700);
-}
+const message = document.getElementById("message");
+const input = document.getElementById("command");
+const core = document.getElementById("core");
+const stage = document.getElementById("coreStage");
+const voiceButton = document.getElementById("voiceButton");
 
 function speakText(text) {
-  if ("speechSynthesis" in window) {
-    const speech = new SpeechSynthesisUtterance(text);
-    speech.lang = "en-US";
-    speechSynthesis.speak(speech);
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "en-US";
+  speech.rate = 0.96;
+  speech.pitch = 0.9;
+  window.speechSynthesis.speak(speech);
+}
+
+function sendCommand() {
+  const command = input.value.trim();
+  if (!command) return;
+  message.textContent = "You said: " + command;
+  input.value = "";
+  const reply = "Command received, Sir. The AI brain is not connected yet. This interface is ready for the next upgrade.";
+  setTimeout(() => {
+    message.textContent = reply;
+    speakText(reply);
+  }, 450);
+}
+
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter") sendCommand();
+});
+
+function startListening() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    message.textContent = "Voice input is not supported in this browser. Please try Chrome, or type your command.";
+    return;
   }
+  const recognition = new SpeechRecognition();
+  recognition.lang = "en-US";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+  recognition.onstart = () => {
+    voiceButton.classList.add("listening");
+    message.textContent = "Listening, Sir...";
+  };
+  recognition.onresult = event => {
+    input.value = event.results[0][0].transcript;
+    message.textContent = "Voice captured: " + input.value;
+    sendCommand();
+  };
+  recognition.onerror = () => {
+    message.textContent = "I couldn't hear that clearly, Sir. Please try again.";
+  };
+  recognition.onend = () => voiceButton.classList.remove("listening");
+  recognition.start();
 }
 
-function speak() {
-  const message = document.getElementById("message");
-  speakText(message.innerText);
+function setCoreTilt(x, y) {
+  core.style.transform = `rotateX(${(-y * 13).toFixed(1)}deg) rotateY(${(x * 17).toFixed(1)}deg)`;
 }
+stage.addEventListener("pointermove", event => {
+  const rect = stage.getBoundingClientRect();
+  const x = ((event.clientX - rect.left) / rect.width - .5) * 2;
+  const y = ((event.clientY - rect.top) / rect.height - .5) * 2;
+  setCoreTilt(x, y);
+});
+stage.addEventListener("pointerleave", () => {
+  core.style.transform = "rotateX(0deg) rotateY(0deg)";
+});
+stage.addEventListener("touchmove", event => {
+  const touch = event.touches[0];
+  const rect = stage.getBoundingClientRect();
+  const x = ((touch.clientX - rect.left) / rect.width - .5) * 2;
+  const y = ((touch.clientY - rect.top) / rect.height - .5) * 2;
+  setCoreTilt(x, y);
+}, {passive:true});
 </script>
-
 </body>
-</html> 
+</html>
